@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>You're Stuck With Me 💋</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: url("tan.png.png") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    font-family: 'Arial Black', sans-serif;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 120px;
+    font-size: 45px;
+    text-shadow: 0 0 20px hotpink;
+}
+
+button {
+    padding: 20px 40px;
+    font-size: 22px;
+    margin: 20px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background: hotpink;
+    color: black;
+}
+
+#no {
+    background: white;
+    color: black;
+    position: absolute;
+}
+
+.falling {
+    position: absolute;
+    font-size: 30px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(110vh); }
+}
+
+#finalPage {
+    display: none;
+    margin-top: 200px;
+    font-size: 50px;
+    color: hotpink;
+    text-shadow: 0 0 25px red;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will You Be My Valentine Tanuu? 😈❤️</h1>
+
+<button id="yes">YES OBVIOUSLY</button>
+<button id="no">No, I am a fool 🙄</button>
+
+<div id="finalPage">
+Bitch you are stuck with me 💋<br><br>
+Miss you. Love youuuuu ❤️‍🔥
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let yesBtn = document.getElementById("yes");
+let noBtn = document.getElementById("no");
+let finalPage = document.getElementById("finalPage");
+let size = 1;
+
+// Make NO button run away
+noBtn.addEventListener("mouseover", function() {
+    let x = Math.random() * window.innerWidth;
+    let y = Math.random() * window.innerHeight;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // YES button grows bigger
+    size += 0.2;
+    yesBtn.style.transform = "scale(" + size + ")";
+});
+
+// When YES clicked
+yesBtn.addEventListener("click", function() {
+    document.body.innerHTML = `
+    <div style="text-align:center; margin-top:200px; color:hotpink; font-size:55px; text-shadow:0 0 25px red;">
+    Bitch you are stuck with me, AI can't replace me 💋<br><br>
+    Miss you. Love youuuuu ❤️‍🔥
+    </div>
+    `;
+});
+
+// Falling items
+const items = ["❤️","🍕","🍦","🥐","📱","💻"];
+
+function createFalling() {
+    let element = document.createElement("div");
+    element.classList.add("falling");
+    element.innerHTML = items[Math.floor(Math.random() * items.length)];
+    element.style.left = Math.random() * 100 + "vw";
+    element.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(element);
+
+    setTimeout(() => {
+        element.remove();
+    }, 5000);
+}
+
+setInterval(createFalling, 300);
+</script>
+
+
+</body>
+</html>
